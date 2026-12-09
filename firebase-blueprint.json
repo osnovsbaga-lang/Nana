@@ -1,0 +1,178 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Authenticated player profile storing best score, wave, stardust currency, and unlocked ships.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player pilot callsign."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "All-time highest arcade score."
+        },
+        "bestWave": {
+          "type": "integer",
+          "description": "Highest wave reached."
+        },
+        "totalRuns": {
+          "type": "integer",
+          "description": "Total completed runs."
+        },
+        "stardustBalance": {
+          "type": "integer",
+          "description": "Spendable stardust currency for unlocking ships."
+        },
+        "selectedSkinId": {
+          "type": "string",
+          "enum": ["spark", "phoenix", "cryo", "singularity"],
+          "description": "Currently equipped starfighter core."
+        },
+        "unlockedSkins": {
+          "type": "array",
+          "description": "List of unlocked ship skin IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "bestScore",
+        "bestWave",
+        "totalRuns",
+        "stardustBalance",
+        "selectedSkinId",
+        "unlockedSkins",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameRun": {
+      "title": "GameRun",
+      "description": "Immutable summary of a completed arcade run.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Final score achieved in the run."
+        },
+        "wave": {
+          "type": "integer",
+          "description": "Wave reached in the run."
+        },
+        "maxCombo": {
+          "type": "integer",
+          "description": "Highest combo multiplier achieved."
+        },
+        "stardustEarned": {
+          "type": "integer",
+          "description": "Stardust collected during the run."
+        },
+        "skinId": {
+          "type": "string",
+          "enum": ["spark", "phoenix", "cryo", "singularity"],
+          "description": "Ship skin used during the run."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when run was recorded (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "score",
+        "wave",
+        "maxCombo",
+        "stardustEarned",
+        "skinId",
+        "createdAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII arcade leaderboard entry for top pilots.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "pilotName": {
+          "type": "string",
+          "description": "Public pilot nickname (no PII)."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Best score displayed on leaderboard."
+        },
+        "bestWave": {
+          "type": "integer",
+          "description": "Best wave reached."
+        },
+        "skinId": {
+          "type": "string",
+          "enum": ["spark", "phoenix", "cryo", "singularity"],
+          "description": "Equipped ship skin ID."
+        },
+        "publicVisible": {
+          "type": "boolean",
+          "description": "Visibility flag queried by leaderboard list."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of first leaderboard entry (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last leaderboard update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "pilotName",
+        "bestScore",
+        "bestWave",
+        "skinId",
+        "publicVisible",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Per-user game profile, balance, and unlocked ships."
+    },
+    "/players/{userId}/runs/{runId}": {
+      "schema": { "$ref": "#/entities/GameRun" },
+      "description": "Per-user history of completed arcade runs."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global leaderboard containing non-PII pilot nicknames and high scores."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Неон Орбита",
+  "description": "Динамичная космическая аркадная игра на Android с уклонением от препятствий, комбо-множителями, прокачкой кораблей и облачной таблицей лидеров.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
